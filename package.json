@@ -1,0 +1,47 @@
+{
+  "name": "pocket-dsh",
+  "version": "0.3.1",
+  "description": "把电脑上那条 DSH 会话装进口袋：手机浏览器发字、发图、翻记录、搜旧话、收锁屏推送，两个方向都能传文件。",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qichizhou/pocket-dsh.git"
+  },
+  "homepage": "https://github.com/qichizhou/pocket-dsh#readme",
+  "bugs": {
+    "url": "https://github.com/qichizhou/pocket-dsh/issues"
+  },
+  "bin": {
+    "pocket-dsh": "./bin/install.mjs"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "optionalDependencies": {
+    "qrcode-terminal": "^0.12.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "phone",
+    "mobile"
+  ]
+}
