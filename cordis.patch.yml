@@ -1,0 +1,4 @@
+# 手机浏览器 → 当前这条会话（入口跟 QQ 桥同一个 agent.followup）
+- insert:
+    - id: phone-bridge
+      name: 'pocket-dsh'
