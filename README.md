@@ -6,6 +6,8 @@
 搜旧话、收锁屏推送。消息只在你自己的电脑和你自己的手机之间走，中间不经过任何第三方
 （没有微信、没有腾讯、没有哪家服务器在转你的话）。
 
+<img src="docs/phone.png" width="300" alt="手机上打开的样子">
+
 ---
 
 ## 它到底做了什么
@@ -16,13 +18,33 @@ DSH 本来只能坐在电脑前用。这个插件在你的电脑上开一个小�
 
 ---
 
+## 怎么把手机接进来
+
+插件本身只在电脑上开一个 `8099` 端口，手机得够得到它。
+
+### 推荐：Tailscale
+
+电脑和手机各装一个 [Tailscale](https://tailscale.com/)，登录同一个账号。手机就会拿到一个
+`100.x.x.x` 地址，**在哪儿都能连**，不用在同一个 WiFi 里。
+
+- 两台机器点对点直连，不经过任何第三方服务器
+- 地址是固定的，重启也不变
+- 缺点：手机、电脑都要各装一个 App
+
+### 别的办法
+
+如果你已经能让手机够到电脑的 `8099`（同一个 WiFi 的局域网地址、或者你自己的隧道），
+那就不用装 Tailscale，直接在网址里把 IP 换成对应的那个就行。
+
+不管走哪条，token 仍然是唯一的锁：网址泄漏等于钥匙泄漏。
+
+---
+
 ## 装之前，三件事只能你来
 
 1. **装好 DeepSeek Harness**，并且至少打开过一次（它要先生出 `~/.dsh/profiles`）。
-2. **让手机能连到这台电脑**。最省事的是 [Tailscale](https://tailscale.com/)：
-   电脑和手机登录同一个账号，手机会拿到一个 `100.x.x.x` 的地址，在哪儿都能连。
-   不装也行——那就得让手机和电脑连同一个 WiFi，用局域网地址。
-3. **装 Node.js 20 或更新**（`npx` 要用）。
+2. **让手机能连到这台电脑**：上面两条路选一条。
+3. **Node.js 20 或更新**（只有走 `npx` 那条才需要）。
 
 > 电脑得开着、DSH 得跑着。这不是云服务，是你自己那台机器在回话。
 
@@ -32,7 +54,7 @@ DSH 本来只能坐在电脑前用。这个插件在你的电脑上开一个小�
 
 ### 现在：下载 zip 手动装
 
-1. 到 [Releases](https://github.com/qichizhou/pocket-dsh/releases/latest) 下载 `pocket-dsh-0.3.1.zip`，解开。
+1. 到 [Releases](https://github.com/qichizhou/pocket-dsh/releases/latest) 下载 `pocket-dsh-0.3.2.zip`，解开。
 2. 把解开的整个文件夹放进 `~/.dsh/profiles/<你的profile>/node_modules/pocket-dsh/`。
 3. 在那个 profile 的 `cordis.patch.yml` 末尾加三行：
 

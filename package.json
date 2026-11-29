@@ -1,6 +1,6 @@
 {
   "name": "pocket-dsh",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "把电脑上那条 DSH 会话装进口袋：手机浏览器发字、发图、翻记录、搜旧话、收锁屏推送，两个方向都能传文件。",
   "license": "MIT",
   "type": "module",
